@@ -1,6 +1,6 @@
 {
   "name": "@laros/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-free DESIGN.md tokens, OS window chrome, Zag a11y bridge, and streaming SSR serializer",
   "license": "MIT",
   "type": "module",

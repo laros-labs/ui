@@ -23,6 +23,7 @@ import { LAROS_TEXTURES, LarosTextureElement } from './texture.ts'
 import {
   LarosCarouselElement,
   LarosDirectionElement,
+  LarosFooterElement,
   LarosResizableElement,
   LarosScrollAreaElement,
   LarosSidebarElement,
@@ -49,6 +50,7 @@ export {
   LarosChartElement,
   LarosCodeBlockElement,
   LarosDirectionElement,
+  LarosFooterElement,
   LarosHeatmapElement,
   LarosItemElement,
   LarosKbdElement,
@@ -102,6 +104,9 @@ export type {
 } from './texture.ts'
 export type {
   LarosCarouselSlide,
+  LarosFooterLink,
+  LarosFooterSection,
+  LarosFooterSocial,
   LarosSidebarNavigateDetail,
   LarosResizablePanel,
   LarosResizeDetail,
@@ -142,6 +147,7 @@ const DISPLAY_ELEMENTS: ReadonlyArray<readonly [string, CustomElementConstructor
   ['laros-heatmap', LarosHeatmapElement],
   ['laros-texture', LarosTextureElement],
   ['laros-sidebar', LarosSidebarElement],
+  ['laros-footer', LarosFooterElement],
   ['laros-direction', LarosDirectionElement],
   ['laros-item', LarosItemElement],
   ['laros-marker', LarosMarkerElement],

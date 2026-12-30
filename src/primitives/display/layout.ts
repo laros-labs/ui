@@ -53,6 +53,30 @@ export interface LarosSidebarNavigateDetail {
   label: string
 }
 
+export interface LarosFooterLink {
+  label: string
+  href: string
+  external?: boolean
+  badge?: string
+}
+
+export interface LarosFooterSection {
+  heading: string
+  links: ReadonlyArray<LarosFooterLink>
+}
+
+export interface LarosFooterSocial {
+  label: string
+  href: string
+  icon: string
+  external?: boolean
+}
+
+function isExternalHref(href: string, explicit?: boolean): boolean {
+  if (explicit !== undefined) return explicit
+  return /^https?:\/\//i.test(href)
+}
+
 /** Scrollable container with styled scrollbar tracks backed by `@zag-js/scroll-area`. */
 export class LarosScrollAreaElement extends LarosPrimitiveElement {
   static override properties = {
@@ -443,5 +467,165 @@ export class LarosDirectionElement extends LarosPrimitiveElement {
   override render(): TemplateResult {
     const resolved = this.dir === 'rtl' ? 'rtl' : 'ltr'
     return html`<div class="l-direction" data-slot="direction" dir=${resolved}></div>`
+  }
+}
+
+/** Structured site footer with brand block, link sections, legal links, socials, and copyright bar. */
+export class LarosFooterElement extends LarosPrimitiveElement {
+  static override properties = {
+    ...LarosPrimitiveElement.properties,
+    brand: { type: String },
+    brandHref: { type: String, attribute: 'brand-href' },
+    tagline: { type: String },
+    copyright: { type: String },
+    showStamp: { type: Boolean, attribute: 'show-stamp', reflect: true },
+    sections: { attribute: false },
+    legal: { attribute: false },
+    socials: { attribute: false },
+  }
+
+  declare brand: string
+  declare brandHref: string
+  declare tagline: string
+  declare copyright: string
+  declare showStamp: boolean
+  declare sections: ReadonlyArray<LarosFooterSection>
+  declare legal: ReadonlyArray<LarosFooterLink>
+  declare socials: ReadonlyArray<LarosFooterSocial>
+
+  constructor() {
+    super()
+    this.brand = ''
+    this.brandHref = '/'
+    this.tagline = ''
+    this.copyright = ''
+    this.showStamp = false
+    this.sections = []
+    this.legal = []
+    this.socials = []
+  }
+
+  private renderLink(link: LarosFooterLink, className: string): TemplateResult {
+    const external = isExternalHref(link.href, link.external)
+    return html`<a
+      class=${className}
+      href=${link.href}
+      target=${external ? '_blank' : nothing}
+      rel=${external ? 'noopener noreferrer' : nothing}
+    >
+      <span>${link.label}</span>
+      ${link.badge ? html`<span class="l-footer-badge">${link.badge}</span>` : nothing}
+    </a>`
+  }
+
+  override render(): TemplateResult {
+    const sectionList = Array.isArray(this.sections) ? this.sections : []
+    const legalList = Array.isArray(this.legal) ? this.legal : []
+    const socialList = Array.isArray(this.socials) ? this.socials : []
+    const hasBrand = Boolean(this.brand || this.showStamp || this.tagline)
+    const hasMain = hasBrand || sectionList.length > 0
+    const hasBottom = Boolean(this.copyright || legalList.length > 0 || socialList.length > 0)
+
+    return html`
+      <footer class="l-footer" data-slot="footer">
+        <div class="l-footer-inner">
+          ${
+            hasMain
+              ? html`<div class="l-footer-main">
+                  ${
+                    hasBrand
+                      ? html`<div class="l-footer-brand-col">
+                          ${
+                            this.brand || this.showStamp
+                              ? html`<a class="l-footer-brand" href=${this.brandHref || '/'}>
+                                  ${
+                                    this.showStamp
+                                      ? html`<laros-stamp
+                                          product=${this.product}
+                                          size="20"
+                                        ></laros-stamp>`
+                                      : nothing
+                                  }
+                                  ${
+                                    this.brand
+                                      ? html`<span class="l-footer-brand-name">${this.brand}</span>`
+                                      : nothing
+                                  }
+                                </a>`
+                              : nothing
+                          }
+                          ${
+                            this.tagline
+                              ? html`<p class="l-footer-tagline">${this.tagline}</p>`
+                              : nothing
+                          }
+                        </div>`
+                      : nothing
+                  }
+                  ${
+                    sectionList.length > 0
+                      ? html`<div class="l-footer-sections">
+                          ${sectionList.map(
+                            (section) => html`<nav
+                              class="l-footer-section"
+                              aria-label=${section.heading}
+                            >
+                              <h2 class="l-footer-heading">${section.heading}</h2>
+                              <ul class="l-footer-links">
+                                ${(Array.isArray(section.links) ? section.links : []).map(
+                                  (link: LarosFooterLink) =>
+                                    html`<li>${this.renderLink(link, 'l-footer-link')}</li>`,
+                                )}
+                              </ul>
+                            </nav>`,
+                          )}
+                        </div>`
+                      : nothing
+                  }
+                </div>`
+              : nothing
+          }
+          ${
+            hasBottom
+              ? html`<div class=${cx('l-footer-bottom', !hasMain && 'l-footer-bottom--solo')}>
+                  <div class="l-footer-meta">
+                    ${
+                      this.copyright
+                        ? html`<span class="l-footer-copyright">${this.copyright}</span>`
+                        : nothing
+                    }
+                    ${
+                      legalList.length > 0
+                        ? html`<nav class="l-footer-legal" aria-label="Legal">
+                            ${legalList.map((link) => this.renderLink(link, 'l-footer-legal-link'))}
+                          </nav>`
+                        : nothing
+                    }
+                  </div>
+                  ${
+                    socialList.length > 0
+                      ? html`<div class="l-footer-socials">
+                          ${socialList.map((social) => {
+                            const external = isExternalHref(social.href, social.external)
+                            return html`<a
+                              class="l-footer-social"
+                              href=${social.href}
+                              aria-label=${social.label}
+                              title=${social.label}
+                              target=${external ? '_blank' : nothing}
+                              rel=${external ? 'noopener noreferrer' : nothing}
+                            >
+                              <laros-icon name=${social.icon} size="16"></laros-icon>
+                            </a>`
+                          })}
+                        </div>`
+                      : nothing
+                  }
+                </div>`
+              : nothing
+          }
+        </div>
+      </footer>
+    `
   }
 }

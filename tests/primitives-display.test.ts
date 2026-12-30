@@ -28,6 +28,7 @@ const DISPLAY_TAGS = [
   'laros-stat-grid',
   'laros-heatmap',
   'laros-sidebar',
+  'laros-footer',
   'laros-direction',
   'laros-item',
   'laros-marker',
@@ -126,14 +127,14 @@ function renderHtml(instance: RenderableInstance): string {
 }
 
 describe('SSR-safe import, registration, and Light DOM', () => {
-  it('imports @laros/ui/primitives without window or document and registers all 28 elements idempotently', async () => {
+  it('imports @laros/ui/primitives without window or document and registers all 29 elements idempotently', async () => {
     const origWindow = (globalThis as { window?: unknown }).window
     const origDocument = (globalThis as { document?: unknown }).document
     delete (globalThis as { window?: unknown }).window
     delete (globalThis as { document?: unknown }).document
     try {
       const { defined, LarosPrimitiveElement } = await loadDisplayElements()
-      expect(DISPLAY_TAGS.length).toBe(28)
+      expect(DISPLAY_TAGS.length).toBe(29)
       for (const tag of DISPLAY_TAGS) {
         const ctor = defined.get(tag)
         expect(ctor, `element <${tag}> not registered by registerLarosDisplay`).toBeDefined()
@@ -548,6 +549,43 @@ describe('Layout & chart (scroll-area, resizable, carousel, chart, sidebar, dire
     expect(html).toContain('Workspace')
     expect(html).toContain('Home')
     expect(html).toContain('Sources')
+  })
+
+  it('renders <laros-footer> with brand, sections, legal links, socials, and copyright', async () => {
+    const { defined } = await loadDisplayElements()
+    const el = instantiate(defined, 'laros-footer')
+    el.brand = 'Laros Systems'
+    el.brandHref = '/'
+    el.tagline = 'Structured memory and verification.'
+    el.copyright = '© 2026 Laros Systems'
+    el.showStamp = true
+    el.product = 'core'
+    el.sections = [
+      {
+        heading: 'Products',
+        links: [
+          { label: 'Canon', href: '/canon/' },
+          { label: 'UI', href: 'https://docs.laros.systems/ui/', badge: 'v0.1' },
+        ],
+      },
+    ]
+    el.legal = [{ label: 'MIT License', href: 'https://github.com/laros-labs/ui/blob/main/LICENSE' }]
+    el.socials = [{ label: 'GitHub', href: 'https://github.com/laros-labs', icon: 'github-logo' }]
+    const html = renderHtml(el)
+    expect(html).toContain('data-slot="footer"')
+    expect(html).toContain('laros-stamp')
+    expect(html).toContain('Laros Systems')
+    expect(html).toContain('Structured memory and verification.')
+    expect(html).toContain('aria-label=Products')
+    expect(html).toContain('href=/canon/')
+    expect(html).toContain('target=_blank')
+    expect(html).toContain('rel=noopener noreferrer')
+    expect(html).toContain('v0.1')
+    expect(html).toContain('aria-label="Legal"')
+    expect(html).toContain('MIT License')
+    expect(html).toContain('aria-label=GitHub')
+    expect(html).toContain('github-logo')
+    expect(html).toContain('© 2026 Laros Systems')
   })
 
   it('renders <laros-direction> applying dir="ltr" or dir="rtl"', async () => {

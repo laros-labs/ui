@@ -360,6 +360,10 @@
           "label": "Sidebar"
         },
         {
+          "page": "display/footer",
+          "label": "Footer"
+        },
+        {
           "page": "display/direction",
           "label": "Direction"
         },
