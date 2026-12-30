@@ -7,7 +7,10 @@ import { LarosPrimitiveElement, cx } from '../base.ts'
 import { zagDialog } from '../zag.ts'
 import type { LarosOpenChangeDetail, LarosSheetSide, ZagSchemaOf } from './types.ts'
 
+type LarosDialogPlacement = 'center' | 'top-end' | 'bottom-start'
+
 interface DialogShellOptions {
+  backdropClass?: string
   positionerClass: string
   contentClass: string
   bodyClass: string
@@ -26,6 +29,7 @@ class LarosDialogBase extends LarosPrimitiveElement {
     description: { type: String },
     triggerLabel: { type: String, attribute: 'trigger-label' },
     closeLabel: { type: String, attribute: 'close-label' },
+    body: { attribute: false },
   }
 
   declare open: boolean
@@ -33,6 +37,7 @@ class LarosDialogBase extends LarosPrimitiveElement {
   declare description: string
   declare triggerLabel: string
   declare closeLabel: string
+  declare body: unknown
 
   private slottedNodes: ChildNode[] = []
   private slotCaptured = false
@@ -60,6 +65,7 @@ class LarosDialogBase extends LarosPrimitiveElement {
     this.description = ''
     this.triggerLabel = ''
     this.closeLabel = 'Close'
+    this.body = undefined
     this.dialog = this.useZag<ZagSchemaOf<typeof zagDialog.machine>, zagDialog.Api>(
       zagDialog.machine,
       () => ({
@@ -78,7 +84,7 @@ class LarosDialogBase extends LarosPrimitiveElement {
   override connectedCallback(): void {
     if (!this.slotCaptured) {
       this.slotCaptured = true
-      this.slottedNodes = Array.from(this.childNodes)
+      this.slottedNodes = Array.from(this.childNodes ?? [])
     }
     super.connectedCallback()
   }
@@ -88,7 +94,7 @@ class LarosDialogBase extends LarosPrimitiveElement {
     if (changed.has('open') && this.dialog.api.open !== this.open) {
       this.dialog.api.setOpen(this.open)
     }
-    if (this.dialog.api.open && this.slottedNodes.length > 0) {
+    if (this.body === undefined && this.dialog.api.open && this.slottedNodes.length > 0) {
       const target = this.querySelector(this.bodySelector)
       if (!target) return
       for (const node of this.slottedNodes) {
@@ -117,7 +123,10 @@ class LarosDialogBase extends LarosPrimitiveElement {
       ${
         api.open
           ? html`
-              <div class="lp-overlay-backdrop" ${spreadProps(api.getBackdropProps())}></div>
+              <div
+                class=${opts.backdropClass ?? 'lp-overlay-backdrop'}
+                ${spreadProps(api.getBackdropProps())}
+              ></div>
               <div class=${opts.positionerClass} ${spreadProps(api.getPositionerProps())}>
                 <div
                   class=${opts.contentClass}
@@ -155,7 +164,9 @@ class LarosDialogBase extends LarosPrimitiveElement {
                         </p>`
                       : nothing
                   }
-                  <div class=${opts.bodyClass}></div>
+                  <div class=${opts.bodyClass}>
+                    ${this.body !== undefined ? this.body : nothing}
+                  </div>
                   ${opts.footer ?? nothing}
                 </div>
               </div>
@@ -168,10 +179,36 @@ class LarosDialogBase extends LarosPrimitiveElement {
 
 /** `<laros-dialog>` — Modal dialog primitive backed by `@zag-js/dialog`. */
 export class LarosDialogElement extends LarosDialogBase {
+  static override properties = {
+    ...LarosDialogBase.properties,
+    placement: { type: String, reflect: true },
+  }
+
+  declare placement: LarosDialogPlacement
+
+  constructor() {
+    super()
+    this.placement = 'center'
+  }
+
   override render(): TemplateResult {
+    const isTopEnd = this.placement === 'top-end'
+    const isBottomStart = this.placement === 'bottom-start'
+    const isPopover = isTopEnd || isBottomStart
     return this.renderShell({
-      positionerClass: 'lp-dialog-positioner',
-      contentClass: 'lp-dialog-content',
+      backdropClass: isPopover
+        ? 'lp-overlay-backdrop lp-overlay-backdrop--transparent'
+        : 'lp-overlay-backdrop',
+      positionerClass: cx(
+        'lp-dialog-positioner',
+        isTopEnd && 'lp-dialog-positioner--top-end',
+        isBottomStart && 'lp-dialog-positioner--bottom-start',
+      ),
+      contentClass: cx(
+        'lp-dialog-content',
+        isTopEnd && 'lp-dialog-content--top-end',
+        isBottomStart && 'lp-dialog-content--bottom-start',
+      ),
       bodyClass: 'lp-dialog-body',
     })
   }

@@ -429,4 +429,67 @@ describe('primitives-overlays.css DESIGN.md token audit', () => {
     expect(css).toMatch(/:focus-visible/)
     expect(css).toMatch(/var\(--accent\)/)
   })
+
+  it('does not double-rotate open accordion or collapsible caret icons', () => {
+    expect(css).not.toMatch(
+      /\.lp-(?:accordion|collapsible)-trigger\[data-state=['"]open['"]\]\s*\.l-icon/,
+    )
+    expect(css).toContain('.lp-collapsible--section')
+    expect(css).toContain('.lp-dialog-content--top-end')
+    expect(css).toContain('.lp-overlay-backdrop--transparent')
+  })
+})
+
+describe('new_shell_nav_frame overlay primitive enhancements', () => {
+  it('renders <laros-collapsible> section variant with count, body, and 13px caret', async () => {
+    const mod = await importWithoutDom()
+    const { defined, registry } = createMockRegistry()
+    mod.registerLarosOverlays(registry)
+
+    const CollapsibleCtor = defined.get('laros-collapsible')!
+    const el = new CollapsibleCtor() as RenderableElement & {
+      variant: string
+      count: string
+      body: unknown
+      triggerLabel: string
+    }
+    el.variant = 'section'
+    el.count = '4'
+    el.triggerLabel = 'Projects'
+    el.body = 'Nav list body'
+
+    const rendered = JSON.stringify(el.render())
+    expect(rendered).toContain('lp-collapsible--section')
+    expect(rendered).toContain('Projects')
+    expect(rendered).toContain('4')
+    expect(rendered).toContain('Nav list body')
+  })
+
+  it('renders <laros-dialog> with reactive body and top-end placement', async () => {
+    const mod = await importWithoutDom()
+    const { defined, registry } = createMockRegistry()
+    mod.registerLarosOverlays(registry)
+
+    const DialogCtor = defined.get('laros-dialog')!
+    const el = new DialogCtor() as RenderableElement & {
+      placement: string
+      body: unknown
+    }
+    el.placement = 'top-end'
+    el.body = 'Account popover'
+    const ctrl = findZagControllers(el).find((c) => c.api?.setOpen) as
+      | (ZagControllerLike & { api: Record<string, unknown> })
+      | undefined
+    expect(ctrl).toBeDefined()
+    Object.defineProperty(ctrl!, 'api', {
+      value: { ...ctrl!.api, open: true },
+      configurable: true,
+    })
+
+    const rendered = JSON.stringify(el.render())
+    expect(rendered).toContain('lp-overlay-backdrop--transparent')
+    expect(rendered).toContain('lp-dialog-positioner--top-end')
+    expect(rendered).toContain('lp-dialog-content--top-end')
+    expect(rendered).toContain('Account popover')
+  })
 })

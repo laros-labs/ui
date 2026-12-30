@@ -3,6 +3,7 @@
  */
 import { html, nothing, type TemplateResult } from 'lit'
 import { spreadProps } from '../../a11y/index.ts'
+import type { LarosSegmentedItem } from '../../chrome/index.ts'
 import { LarosPrimitiveElement, cx } from '../base.ts'
 import { zagToggle, zagToggleGroup } from '../zag.ts'
 
@@ -24,12 +25,7 @@ export type LarosButtonSize = 'sm' | 'md' | 'lg' | 'icon'
 export type LarosButtonType = 'button' | 'submit' | 'reset'
 export type LarosFormOrientation = 'horizontal' | 'vertical'
 
-export interface LarosToggleGroupItem {
-  value: string
-  label: string
-  disabled?: boolean
-  icon?: string
-}
+export type LarosToggleGroupItem = LarosSegmentedItem
 
 export interface LarosToggleChangeDetail {
   pressed: boolean

@@ -200,21 +200,27 @@ export class LarosProgressElement extends LarosPrimitiveElement {
   }
 }
 
+type LarosKbdVariant = 'default' | 'ghost'
+
 /** Keyboard shortcut keycap or sequence of keycaps. */
 export class LarosKbdElement extends LarosPrimitiveElement {
   static override properties = {
     ...LarosPrimitiveElement.properties,
     keys: { attribute: false },
+    variant: { type: String, reflect: true },
   }
 
   declare keys: string | string[]
+  declare variant: LarosKbdVariant
 
   constructor() {
     super()
     this.keys = ''
+    this.variant = 'default'
   }
 
   override render(): TemplateResult {
+    const kbdCls = cx('l-kbd', this.variant === 'ghost' && 'l-kbd--ghost')
     const list = Array.isArray(this.keys)
       ? this.keys.filter((k) => k.length > 0)
       : this.keys
@@ -222,11 +228,11 @@ export class LarosKbdElement extends LarosPrimitiveElement {
           .map((part) => part.trim())
           .filter((part) => part.length > 0)
     if (list.length <= 1) {
-      return html`<kbd class="l-kbd" data-slot="kbd">${list[0] ?? ''}</kbd>`
+      return html`<kbd class=${kbdCls} data-slot="kbd">${list[0] ?? ''}</kbd>`
     }
     return html`
       <span class="l-kbd-group" data-slot="kbd-group">
-        ${list.map((key) => html`<kbd class="l-kbd" data-slot="kbd">${key}</kbd>`)}
+        ${list.map((key) => html`<kbd class=${kbdCls} data-slot="kbd">${key}</kbd>`)}
       </span>
     `
   }

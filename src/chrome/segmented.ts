@@ -2,7 +2,7 @@
  * `<laros-segmented>` — 2-or-more option segmented control backed by `@zag-js/radio-group`.
  */
 import * as radioGroup from '@zag-js/radio-group'
-import { LitElement, html, type TemplateResult } from 'lit'
+import { LitElement, html, nothing, type TemplateResult } from 'lit'
 import { spreadProps, ZagController, type NormalizedPropTypes } from '../a11y/index.ts'
 import type { LarosProduct } from '../theme/index.ts'
 import type { LarosSegmentedItem } from './types.ts'
@@ -14,6 +14,8 @@ export class LarosSegmentedElement extends LitElement {
     name: { type: String },
     label: { type: String },
     product: { type: String, reflect: true },
+    variant: { type: String, reflect: true },
+    fullWidth: { type: Boolean, attribute: 'full-width', reflect: true },
   }
 
   declare items: readonly LarosSegmentedItem[]
@@ -21,6 +23,8 @@ export class LarosSegmentedElement extends LitElement {
   declare name: string
   declare label: string
   declare product: LarosProduct
+  declare variant: 'default' | 'subtle'
+  declare fullWidth: boolean
 
   private readonly zag: { readonly api: radioGroup.Api<NormalizedPropTypes> }
 
@@ -31,6 +35,8 @@ export class LarosSegmentedElement extends LitElement {
     this.name = ''
     this.label = ''
     this.product = 'core'
+    this.variant = 'default'
+    this.fullWidth = false
     this.zag = new ZagController(
       this,
       radioGroup.machine,
@@ -64,6 +70,8 @@ export class LarosSegmentedElement extends LitElement {
       <div
         class="l-segmented"
         data-product=${this.product}
+        data-variant=${this.variant}
+        ?data-full-width=${this.fullWidth}
         aria-label=${this.label || 'Options'}
         ${spreadProps(api.getRootProps())}
       >
@@ -73,6 +81,7 @@ export class LarosSegmentedElement extends LitElement {
               class="l-segmented-item"
               ${spreadProps(api.getItemProps({ value: item.value, disabled: item.disabled }))}
             >
+              ${item.icon ? html`<laros-icon name=${item.icon} size="15"></laros-icon>` : nothing}
               <span ${spreadProps(api.getItemTextProps({ value: item.value }))}>${item.label}</span>
               <input
                 ${spreadProps(

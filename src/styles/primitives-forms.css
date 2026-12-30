@@ -67,7 +67,6 @@ laros-input-otp {
 
 .l-btn:hover:not(:disabled) {
   background: var(--item);
-  border-color: var(--rule-strong);
 }
 
 .l-btn:active:not(:disabled),
@@ -140,8 +139,7 @@ laros-input-otp {
 }
 
 .l-btn.l-btn--secondary:hover:not(:disabled) {
-  background: var(--item);
-  border-color: var(--rule-strong);
+  background: color-mix(in srgb, var(--ink) 7%, var(--item));
 }
 
 .l-btn.l-btn--outline {
@@ -152,7 +150,6 @@ laros-input-otp {
 
 .l-btn.l-btn--outline:hover:not(:disabled) {
   background: var(--item);
-  border-color: var(--accent);
 }
 
 .l-btn.l-btn--ghost {

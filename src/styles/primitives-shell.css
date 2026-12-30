@@ -1,0 +1,893 @@
+/* Laros Systems — Shell, Vault & Unified Bar Primitive Styles
+ * Uses only canonical @laros/ui tokens. Zero gradients, zero box-shadow,
+ * background-only hover/active highlights.
+ */
+
+/* <laros-vault> */
+
+.l-vault {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+.l-vault-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--window);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.l-vault-trigger:hover {
+  background: color-mix(in srgb, var(--ink) 5%, var(--window));
+}
+
+.l-vault-trigger:focus-visible,
+.l-vault-row:focus-visible,
+.l-vault-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.l-vault-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-stamp);
+  background: var(--color-work-fill);
+  color: var(--stamp-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.l-vault-all-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--muted);
+}
+
+.l-vault-label {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.l-vault-kicker {
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.l-vault-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.l-vault-caret {
+  flex: none;
+  color: var(--muted);
+}
+
+.l-vault-menu {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.l-vault-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.l-vault-parent {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 4px 0 0;
+  gap: 0;
+}
+
+.l-vault-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 25px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.l-vault-toggle:hover {
+  color: var(--ink);
+  background: var(--item);
+}
+
+.l-vault-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 33px;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.l-vault-row:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: var(--ink);
+}
+
+.l-vault-row[aria-current='true'] {
+  background: var(--window);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.l-vault-parent-select {
+  flex: 1;
+  padding-left: 0;
+  font-weight: 500;
+}
+
+.l-vault-child {
+  padding-left: 36px;
+}
+
+.l-vault-child--flat {
+  padding-left: 9px;
+}
+
+.l-vault-row-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.l-vault-icons {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  color: var(--muted);
+}
+
+/* <laros-shellview> */
+
+.l-shellview {
+  --shell-header: 68px;
+  --shell-rail: 256px;
+  --shell-chat: 344px;
+  --workspace-start: var(--shell-rail);
+  --workspace-top: var(--shell-header);
+
+  display: grid;
+  grid-template-columns: var(--shell-rail) minmax(0, 1fr) 0;
+  grid-template-rows: var(--shell-header) minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.l-shellview--bar-docked {
+  grid-template-columns: var(--shell-rail) minmax(0, 1fr) var(--shell-chat);
+}
+
+.l-shellview-corner {
+  grid-column: 1;
+  grid-row: 1;
+  height: var(--shell-header);
+  min-width: 0;
+  background: var(--item);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.l-shellview-header {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--shell-header);
+  min-width: 0;
+  padding-left: 22px;
+  background: var(--window);
+  border-bottom: 1px solid var(--rule);
+}
+
+.l-shellview-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  padding: 0 22px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.l-shellview-brand:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.l-shellview-brand:focus-visible,
+.l-bar-icon-btn:focus-visible,
+.l-bar-primary:focus-visible,
+.l-bar-choice:focus-visible,
+.l-bar-source:focus-visible,
+.l-bar-continue:focus-visible,
+.l-bar-orb:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.l-shellview-wordmark {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.l-shellview-account {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.l-shellview-nav {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  gap: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.l-shellview-tools {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 12px;
+  padding-right: 22px;
+}
+
+.l-shellview-sidebar {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--item);
+  border-right: 1px solid var(--rule);
+}
+
+.l-shellview-sidebar-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 14px 13px 18px;
+}
+
+.l-shellview-sidebar-footer {
+  flex: none;
+  padding: 8px 10px;
+  border-top: 1px solid var(--rule);
+  background: var(--item);
+}
+
+.l-shellview-roomy .l-vault-row {
+  min-height: 41px;
+  padding-block: 10px;
+}
+
+.l-shellview-main {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  background: var(--bg);
+}
+
+/* <laros-bar> */
+
+laros-bar {
+  display: block;
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+laros-bar[data-position='float'] {
+  position: fixed;
+  inset: auto 0 22px var(--workspace-start, 0px);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 35;
+}
+
+laros-bar[data-position='float'] .l-bar-shell {
+  width: min(670px, calc(100% - 48px));
+  pointer-events: auto;
+  background: var(--window);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+laros-bar[data-position='thread'] {
+  grid-column: 3;
+  grid-row: 1 / -1;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--item);
+  border-left: 1px solid var(--rule);
+  font-size: 13px;
+}
+
+laros-bar[data-position='thread'] .l-bar-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+laros-bar[data-position='button'] {
+  position: fixed;
+  inset: auto 22px 22px auto;
+  z-index: 35;
+}
+
+laros-bar[data-position='button'] .l-bar-shell {
+  display: none;
+}
+
+laros-bar:not([data-position='button']) .l-bar-orb {
+  display: none;
+}
+
+.l-bar-orb {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  background: var(--window);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.l-bar-orb:hover {
+  background: var(--item);
+}
+
+.l-bar-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  height: var(--shell-header, 68px);
+  padding: 0 18px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--window);
+  min-width: 0;
+}
+
+.l-bar-ctx {
+  min-width: 0;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.l-bar-head-action {
+  margin-left: auto;
+}
+
+.l-bar-history {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.l-bar-empty {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.l-bar-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 92%;
+}
+
+.l-bar-turn--user {
+  align-self: flex-end;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  background: var(--window);
+  color: var(--ink);
+}
+
+.l-bar-turn--assistant {
+  align-self: flex-start;
+  color: var(--body);
+  line-height: 1.5;
+}
+
+.l-bar-turn-text {
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.l-bar-thinking {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.l-bar-panel {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--rule);
+  background: var(--window);
+  max-height: min(56dvh, 420px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.l-bar-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.l-bar-status {
+  color: var(--accent);
+}
+
+.l-bar-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.l-bar-choice:hover,
+.l-bar-choice--active {
+  background: var(--item);
+}
+
+.l-bar-choice-icon {
+  flex: none;
+  color: var(--muted);
+}
+
+.l-bar-choice-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.l-bar-choice-where {
+  flex: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.l-bar-divider {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--rule);
+}
+
+.l-bar-card {
+  padding: 14px;
+  gap: 10px;
+}
+
+.l-bar-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.l-bar-preview-text {
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--item);
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+}
+
+.l-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.l-bar-saved {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+}
+
+.l-bar-saved-label {
+  flex: 1 1 auto;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.l-bar-question {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.l-bar-answer-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.l-bar-answer-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.l-bar-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--item);
+  color: var(--body);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.l-bar-source:hover {
+  background: color-mix(in srgb, var(--ink) 8%, var(--item));
+  color: var(--ink);
+}
+
+.l-bar-continue {
+  margin-left: auto;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.l-bar-continue:hover {
+  background: var(--item);
+}
+
+.l-bar-error {
+  font-size: 12px;
+  color: var(--color-core);
+}
+
+.l-bar-one {
+  flex: none;
+  background: var(--window);
+}
+
+laros-bar[data-position='thread'] .l-bar-one {
+  border-top: 1px solid var(--rule);
+}
+
+.l-bar-entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 8px 12px 8px 14px;
+}
+
+.l-bar-spark {
+  flex: none;
+  color: var(--accent);
+}
+
+.l-bar-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 28px;
+  max-height: 132px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  resize: none;
+  outline: none;
+  overflow-y: auto;
+}
+
+.l-bar-input::placeholder {
+  color: var(--muted);
+}
+
+.l-bar-entry-tools {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+}
+
+.l-bar-hint {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.l-bar-kbd {
+  padding: 2px 6px;
+  border-radius: var(--radius-control);
+  background: var(--item);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.l-bar-primary {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.l-bar-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.l-bar-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.l-bar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.l-bar-icon-btn:hover {
+  background: var(--item);
+  color: var(--ink);
+}
+
+@media (max-width: 1320px) {
+  .l-shellview {
+    --shell-rail: 226px;
+  }
+
+  .l-shellview-header {
+    gap: 16px;
+  }
+
+  .l-shellview-nav {
+    gap: 11px;
+  }
+}
+
+@media (max-width: 990px) {
+  .l-shellview {
+    --shell-chat: 300px;
+  }
+
+  .l-shellview-tools {
+    gap: 10px;
+    padding-right: 12px;
+  }
+
+  .l-bar-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .l-shellview {
+    --shell-rail: 180px;
+    --shell-chat: min(344px, 100vw);
+    --shell-header: 94px;
+    --workspace-start: var(--shell-rail);
+    grid-template-columns: var(--shell-rail) minmax(0, 1fr);
+    grid-template-rows: 50px 44px minmax(0, 1fr);
+  }
+
+  .l-shellview-corner {
+    grid-column: 1;
+    grid-row: 1;
+    height: 50px;
+    border-bottom: 0;
+  }
+
+  .l-shellview-brand {
+    padding: 0 12px;
+  }
+
+  .l-shellview-header {
+    display: contents;
+  }
+
+  .l-shellview-tools {
+    grid-column: 2;
+    grid-row: 1;
+    height: 50px;
+    justify-content: flex-end;
+    background: var(--window);
+  }
+
+  .l-shellview-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 44px;
+    padding: 0 12px;
+    background: var(--window);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .l-shellview-sidebar {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .l-shellview-main {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  laros-bar[data-position='thread'] {
+    position: fixed;
+    inset: var(--shell-header) 0 0 auto;
+    width: var(--shell-chat);
+    height: auto;
+    z-index: 40;
+  }
+
+  .l-bar-head {
+    height: 50px;
+  }
+
+  laros-bar[data-position='float'] {
+    inset: auto 10px 10px 10px;
+  }
+
+  laros-bar[data-position='float'] .l-bar-shell {
+    width: 100%;
+  }
+
+  .l-bar-kbd {
+    display: none;
+  }
+
+  laros-bar[data-position='button'] {
+    inset: auto 14px 14px auto;
+  }
+}

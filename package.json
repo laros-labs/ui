@@ -92,7 +92,7 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
-    "gitleaks:rules": "bun scripts/gitleaks-rules.ts"
+    "icons:sync": "bun scripts/sync-phosphor.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",

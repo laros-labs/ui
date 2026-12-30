@@ -299,6 +299,12 @@
   font-size: 0.6875rem;
 }
 
+.l-avatar--nav {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
 .l-avatar--md {
   width: 36px;
   height: 36px;
@@ -309,6 +315,12 @@
   width: 44px;
   height: 44px;
   font-size: 0.9375rem;
+}
+
+.l-avatar--solid {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
 }
 
 .l-avatar-image {
@@ -514,6 +526,18 @@
   border-bottom-width: 2px;
   border-radius: var(--radius-stamp);
   box-shadow: none;
+}
+
+.l-kbd--ghost {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 400;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-radius: 0;
 }
 
 .l-typography {
@@ -1551,7 +1575,6 @@ laros-heatmap {
 .l-sidebar-item--active {
   background: var(--item);
   color: var(--ink);
-  border-color: var(--rule);
   font-weight: 600;
 }
 
@@ -1566,12 +1589,14 @@ laros-heatmap {
   align-items: center;
   gap: 0.625rem;
   padding: 0.625rem 0.75rem;
+  font-family: var(--font-body);
   text-decoration: none;
   color: var(--ink);
   background: var(--window);
   border: 1px solid var(--rule);
   border-radius: var(--radius-control);
   box-shadow: none;
+  box-sizing: border-box;
 }
 
 .l-item--interactive {
@@ -1587,11 +1612,65 @@ laros-heatmap {
   outline-offset: 2px;
 }
 
+.l-item--nav {
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control);
+  min-height: 33px;
+  padding: 6px 9px;
+  font-size: 13px;
+  font-weight: 400;
+  width: 100%;
+  text-align: left;
+}
+
+.l-item--nav.l-item--interactive:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.l-item--nav.l-item--active,
+.l-item--nav.l-item--active:hover {
+  background: var(--window);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.l-item--nav.l-item--comfortable {
+  min-height: 41px;
+  padding-block: 10px;
+}
+
+.l-item--nav .l-item-title {
+  font-size: 13px;
+  font-weight: inherit;
+}
+
 .l-item-icon {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
   color: var(--muted);
+}
+
+.l-item-icon--default,
+.l-item-icon--muted {
+  color: var(--muted);
+}
+
+.l-item-icon--success {
+  color: var(--color-success);
+}
+
+.l-item-icon--warning {
+  color: var(--color-warning);
+}
+
+.l-item-icon--error {
+  color: var(--color-error);
+}
+
+.l-item-icon--accent {
+  color: var(--accent);
 }
 
 .l-item-body {
@@ -1600,6 +1679,23 @@ laros-heatmap {
   gap: 0.125rem;
   flex: 1;
   min-width: 0;
+}
+
+.l-item-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.l-item-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .l-item-title {
@@ -1818,6 +1914,16 @@ laros-heatmap {
   border-radius: var(--radius-card);
 }
 
+.l-message-scroller--bare {
+  min-height: 0;
+  max-height: none;
+  flex: 1;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
 .l-message-scroller > laros-message {
   display: flex;
   flex-direction: column;
@@ -1971,6 +2077,16 @@ laros-texture {
   background: var(--item);
   overflow: hidden;
   box-shadow: none;
+}
+
+.l-texture--banner {
+  border-color: color-mix(in srgb, var(--tex-color, var(--accent)) 28%, var(--rule));
+  background: color-mix(in srgb, var(--tex-color, var(--accent)) 16%, var(--window));
+}
+
+.l-texture-body {
+  position: relative;
+  z-index: 1;
 }
 
 .l-texture-fill {

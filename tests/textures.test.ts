@@ -99,4 +99,21 @@ describe('[ui-textures 1] Five semantic textures tokens, styles, and <laros-text
     expect(labeledHtml).toContain('Human authored note texture')
     expect(labeledHtml).not.toContain('aria-hidden=true')
   })
+
+  it('supports <laros-texture> banner variant and foreground body', () => {
+    const el = new LarosTextureElement()
+    const renderTemplate = (el as unknown as { render: () => unknown }).render.bind(el)
+
+    el.kind = 'line-art'
+    el.tone = 'canon'
+    el.variant = 'banner'
+    el.body = 'Repo banner content'
+    const html = flattenTemplate(renderTemplate())
+    expect(html).toContain('l-texture--banner')
+    expect(html).toContain('l-texture-body')
+    expect(html).toContain('Repo banner content')
+    expect(html).not.toContain('aria-hidden=true')
+    expect(DISPLAY_CSS).toContain('.l-texture--banner')
+    expect(DISPLAY_CSS).toContain('.l-texture-body')
+  })
 })

@@ -280,6 +280,18 @@
           "label": "Texture"
         },
         {
+          "page": "display/shellview",
+          "label": "Shellview"
+        },
+        {
+          "page": "display/vault",
+          "label": "Vault Switcher"
+        },
+        {
+          "page": "display/bar",
+          "label": "Unified Bar"
+        },
+        {
           "page": "display/avatar",
           "label": "Avatar"
         },

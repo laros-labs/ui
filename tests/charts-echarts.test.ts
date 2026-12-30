@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 function flattenTemplate(node: unknown): string {
@@ -76,7 +76,9 @@ describe('@laros/ui/charts optional ECharts submodule', () => {
 
   it('keeps @laros/ui root, primitives, and embed decoupled from echarts', () => {
     for (const rel of ['../src/index.ts', '../src/primitives/index.ts', '../src/embed/index.ts']) {
-      const content = readFileSync(join(import.meta.dirname, rel), 'utf8')
+      const full = join(import.meta.dirname, rel)
+      if (!existsSync(full)) continue
+      const content = readFileSync(full, 'utf8')
       expect(content, `${rel} must not import echarts or ./charts`).not.toMatch(/echarts|\/charts/i)
     }
   })

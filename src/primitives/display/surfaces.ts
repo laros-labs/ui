@@ -18,7 +18,8 @@ export type LarosBadgeVariant =
   | 'warning'
   | 'error'
   | 'info'
-export type LarosAvatarSize = 'sm' | 'md' | 'lg'
+export type LarosAvatarSize = 'sm' | 'nav' | 'md' | 'lg'
+type LarosAvatarVariant = 'default' | 'solid'
 type LarosAvatarShape = 'circle' | 'square'
 export type LarosOrientation = 'horizontal' | 'vertical'
 
@@ -58,12 +59,14 @@ export class LarosCardElement extends LarosPrimitiveElement {
     description: { type: String },
     footer: { type: String },
     variant: { type: String, reflect: true },
+    body: { attribute: false },
   }
 
   declare heading: string
   declare description: string
   declare footer: string
   declare variant: LarosCardVariant
+  declare body: unknown
 
   constructor() {
     super()
@@ -71,6 +74,7 @@ export class LarosCardElement extends LarosPrimitiveElement {
     this.description = ''
     this.footer = ''
     this.variant = 'default'
+    this.body = undefined
   }
 
   override render(): TemplateResult {
@@ -89,6 +93,11 @@ export class LarosCardElement extends LarosPrimitiveElement {
                   }
                 </header>
               `
+            : nothing
+        }
+        ${
+          this.body !== undefined
+            ? html`<div class="l-card-body" data-slot="card-body">${this.body}</div>`
             : nothing
         }
         ${
@@ -191,6 +200,7 @@ export class LarosAvatarElement extends LarosPrimitiveElement {
     fallback: { type: String },
     size: { type: String, reflect: true },
     shape: { type: String, reflect: true },
+    variant: { type: String, reflect: true },
   }
 
   declare src: string
@@ -198,6 +208,7 @@ export class LarosAvatarElement extends LarosPrimitiveElement {
   declare fallback: string
   declare size: LarosAvatarSize
   declare shape: LarosAvatarShape
+  declare variant: LarosAvatarVariant
 
   private readonly zag: { readonly api: ReturnType<typeof zagAvatar.connect> }
 
@@ -208,6 +219,7 @@ export class LarosAvatarElement extends LarosPrimitiveElement {
     this.fallback = ''
     this.size = 'md'
     this.shape = 'circle'
+    this.variant = 'default'
     this.zag = this.useZag(
       zagAvatar.machine,
       () => ({ id: this.id || undefined }),
@@ -229,10 +241,16 @@ export class LarosAvatarElement extends LarosPrimitiveElement {
     return html`
       <span
         ${spreadProps(api.getRootProps())}
-        class=${cx('l-avatar', `l-avatar--${this.size}`, `l-avatar--${this.shape}`)}
+        class=${cx(
+          'l-avatar',
+          `l-avatar--${this.size}`,
+          `l-avatar--${this.shape}`,
+          this.variant === 'solid' && 'l-avatar--solid',
+        )}
         data-slot="avatar"
         data-size=${this.size}
         data-shape=${this.shape}
+        data-variant=${this.variant}
       >
         <span
           ${spreadProps(api.getFallbackProps())}

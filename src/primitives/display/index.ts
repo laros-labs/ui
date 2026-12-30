@@ -20,6 +20,9 @@ import {
 import { LarosChartElement } from './chart.ts'
 import { LarosHeatmapElement, LarosStatElement, LarosStatGridElement } from './stats.ts'
 import { LAROS_TEXTURES, LarosTextureElement } from './texture.ts'
+import { LarosBarElement } from './bar.ts'
+import { LarosShellviewElement } from './shellview.ts'
+import { LarosVaultElement } from './vault.ts'
 import {
   LarosCarouselElement,
   LarosDirectionElement,
@@ -43,6 +46,7 @@ export {
   LarosAvatarElement,
   LarosAvatarGroupElement,
   LarosBadgeElement,
+  LarosBarElement,
   LarosBubbleElement,
   LarosCardElement,
   LarosCarouselElement,
@@ -59,6 +63,7 @@ export {
   LarosResizableElement,
   LarosScrollAreaElement,
   LarosSeparatorElement,
+  LarosShellviewElement,
   LarosSidebarElement,
   LarosSkeletonElement,
   LarosSpinnerElement,
@@ -68,6 +73,7 @@ export {
   LarosTextureElement,
   LarosTraceElement,
   LarosTypographyElement,
+  LarosVaultElement,
 }
 
 export type {
@@ -118,6 +124,23 @@ export type {
   LarosTraceStatus,
   LarosTraceStep,
 } from './agent.ts'
+export type {
+  LarosBarAdapter,
+  LarosBarAnswer,
+  LarosBarFiled,
+  LarosBarHistoryTurn,
+  LarosBarPosition,
+  LarosBarPositionChangeDetail,
+  LarosBarResult,
+  LarosBarSourceLink,
+  LarosBarStage,
+} from './bar.ts'
+export type {
+  LarosVaultChild,
+  LarosVaultGroup,
+  LarosVaultOpenChangeDetail,
+  LarosVaultSelectDetail,
+} from './vault.ts'
 
 const DISPLAY_ELEMENTS: ReadonlyArray<readonly [string, CustomElementConstructor]> = [
   ['laros-card', LarosCardElement],
@@ -141,6 +164,9 @@ const DISPLAY_ELEMENTS: ReadonlyArray<readonly [string, CustomElementConstructor
   ['laros-stat-grid', LarosStatGridElement],
   ['laros-heatmap', LarosHeatmapElement],
   ['laros-texture', LarosTextureElement],
+  ['laros-shellview', LarosShellviewElement],
+  ['laros-bar', LarosBarElement],
+  ['laros-vault', LarosVaultElement],
   ['laros-sidebar', LarosSidebarElement],
   ['laros-direction', LarosDirectionElement],
   ['laros-item', LarosItemElement],

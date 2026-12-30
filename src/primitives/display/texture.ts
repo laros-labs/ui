@@ -5,6 +5,7 @@
 import { html, nothing, type TemplateResult } from 'lit'
 import { LarosPrimitiveElement, cx } from '../base.ts'
 
+type LarosTextureVariant = 'default' | 'banner'
 export type LarosTextureKind = 'flat' | 'line-art' | 'wireframe' | 'halftone' | 'grain'
 export type LarosTextureDensity = 10 | 30 | 50 | 70 | 90
 export type LarosTextureTone =
@@ -87,12 +88,16 @@ export class LarosTextureElement extends LarosPrimitiveElement {
     density: { type: Number },
     tone: { type: String },
     label: { type: String },
+    variant: { type: String, reflect: true },
+    body: { attribute: false },
   }
 
   declare kind: LarosTextureKind
   declare density: LarosTextureDensity
   declare tone: LarosTextureTone
   declare label: string
+  declare variant: LarosTextureVariant
+  declare body: unknown
 
   constructor() {
     super()
@@ -100,17 +105,21 @@ export class LarosTextureElement extends LarosPrimitiveElement {
     this.density = 50
     this.tone = 'accent'
     this.label = ''
+    this.variant = 'default'
+    this.body = undefined
   }
 
   protected override render(): TemplateResult {
     const kind: LarosTextureKind = VALID_KINDS.has(this.kind) ? this.kind : 'flat'
     const density: LarosTextureDensity = VALID_DENSITIES.has(this.density) ? this.density : 50
     const tone: LarosTextureTone = VALID_TONES.has(this.tone) ? this.tone : 'accent'
+    const isBanner = this.variant === 'banner'
     const classes = cx(
       'l-texture',
       `l-texture--${kind}`,
       `l-texture-d${density}`,
       `l-texture-tone-${tone}`,
+      isBanner && 'l-texture--banner',
     )
     const hasLabel = this.label.trim().length > 0
     return html`
@@ -119,11 +128,17 @@ export class LarosTextureElement extends LarosPrimitiveElement {
         data-kind=${kind}
         data-density=${String(density)}
         data-tone=${tone}
+        data-variant=${isBanner ? 'banner' : 'default'}
         role=${hasLabel ? 'img' : nothing}
         aria-label=${hasLabel ? this.label : nothing}
-        aria-hidden=${hasLabel ? nothing : 'true'}
+        aria-hidden=${hasLabel || this.body !== undefined ? nothing : 'true'}
       >
         <div class="l-texture-fill"></div>
+        ${
+          this.body !== undefined && this.body !== null
+            ? html`<div class="l-texture-body">${this.body}</div>`
+            : nothing
+        }
       </div>
     `
   }

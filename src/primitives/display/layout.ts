@@ -59,10 +59,12 @@ export class LarosScrollAreaElement extends LarosPrimitiveElement {
     ...LarosPrimitiveElement.properties,
     orientation: { type: String, reflect: true },
     maxHeight: { type: String, attribute: 'max-height' },
+    body: { attribute: false },
   }
 
   declare orientation: LarosOrientation | 'both'
   declare maxHeight: string
+  declare body: unknown
 
   private readonly zag: { readonly api: ReturnType<typeof zagScrollArea.connect> }
 
@@ -70,6 +72,7 @@ export class LarosScrollAreaElement extends LarosPrimitiveElement {
     super()
     this.orientation = 'vertical'
     this.maxHeight = ''
+    this.body = undefined
     this.zag = this.useZag(
       zagScrollArea.machine,
       () => ({ id: this.id || undefined }),
@@ -95,7 +98,9 @@ export class LarosScrollAreaElement extends LarosPrimitiveElement {
           style=${vpStyle}
           data-slot="scroll-viewport"
         >
-          <div ${spreadProps(api.getContentProps())} class="l-scroll-content"></div>
+          <div ${spreadProps(api.getContentProps())} class="l-scroll-content">
+            ${this.body ?? nothing}
+          </div>
         </div>
         ${
           showV

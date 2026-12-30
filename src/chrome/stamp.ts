@@ -9,17 +9,20 @@ export class LarosStampElement extends LitElement {
     product: { type: String, reflect: true },
     size: { type: Number },
     label: { type: String },
+    square: { type: Boolean, reflect: true },
   }
 
   declare product: LarosProduct
   declare size: number
   declare label: string
+  declare square: boolean
 
   constructor() {
     super()
     this.product = 'core'
     this.size = 24
     this.label = ''
+    this.square = false
   }
 
   override createRenderRoot(): HTMLElement {
@@ -30,6 +33,7 @@ export class LarosStampElement extends LitElement {
     const descriptor = LAROS_STAMPS[this.product] ?? LAROS_STAMPS.core
     const dim = Number.isFinite(this.size) && this.size > 0 ? this.size : 24
     const ariaLabel = this.label || descriptor.product
+    const rx = this.square ? 0 : descriptor.rx
 
     return html`
       <span class="l-stamp" data-product=${descriptor.product}>
@@ -42,7 +46,7 @@ export class LarosStampElement extends LitElement {
           role="img"
           aria-label=${ariaLabel}
         >
-          ${svg`<rect width="24" height="24" rx=${descriptor.rx} fill=${descriptor.fill} />`}
+          ${svg`<rect width="24" height="24" rx=${rx} fill=${descriptor.fill} />`}
           ${descriptor.marks.map((mark) =>
             mark.kind === 'rect'
               ? svg`<rect x=${mark.x} y=${mark.y} width=${mark.width} height=${mark.height} fill="#FFFFFF" />`

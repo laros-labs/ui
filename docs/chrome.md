@@ -42,10 +42,10 @@ el.value = "overview"
 | --- | --- |
 | `<laros-desk>` | Outer --item OS desk tray housing framed application windows. |
 | `<laros-window>` | Framed OS window with 3 indicator dots, mono filename, and product chip. |
-| `<laros-stamp>` | Square canonical brand pigment stamp for all 6 Laros products. |
-| `<laros-icon>` | Phosphor SVG icon renderer with geometric fallback mark. |
-| `<laros-tabs>` | Primary horizontal tab strip emitting laros-tab-change. |
+| `<laros-stamp>` | Square canonical brand pigment stamp for all 7 Laros products (including `@laros/ui`). |
+| `<laros-icon>` | Built-in table of 1,512 Phosphor regular SVG icons with geometric fallback, `registerIcons()`, and `setIconResolver()`. |
+| `<laros-tabs>` | Primary horizontal tab strip (`default` and `header` variants, optional icons and group separators) emitting `laros-tab-change`. |
 | `<laros-menu>` | Compact chrome action menu with shortcuts. |
-| `<laros-segmented>` | Tight pill-free segmented switcher for mutually exclusive modes. |
+| `<laros-segmented>` | Tight pill-free segmented switcher (`default` and `subtle` variants) for mutually exclusive modes. |
 | `<laros-recall-palette>` | Quick command palette listing destinations and stamps. |
 | `<laros-table>` | Flat tabular data frame with hairline row rules. |

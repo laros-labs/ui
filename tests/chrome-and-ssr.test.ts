@@ -67,6 +67,22 @@ describe('@laros/ui/chrome module safety and registration', () => {
       expect(defined.has(tag)).toBe(true)
     }
   })
+
+  it('exposes variant, fullWidth, square, and icon shim exports on @laros/ui/chrome', async () => {
+    const mod = await import('@laros/ui/chrome')
+    expect(typeof mod.registerIcons).toBe('function')
+    expect(typeof mod.setIconResolver).toBe('function')
+    expect(mod.LarosTabsElement.properties).toMatchObject({
+      variant: { type: String, reflect: true },
+    })
+    expect(mod.LarosSegmentedElement.properties).toMatchObject({
+      variant: { type: String, reflect: true },
+      fullWidth: { type: Boolean, attribute: 'full-width', reflect: true },
+    })
+    expect(mod.LarosStampElement.properties).toMatchObject({
+      square: { type: Boolean, reflect: true },
+    })
+  })
 })
 
 describe('@laros/ui/ssr renderDocumentStream', () => {

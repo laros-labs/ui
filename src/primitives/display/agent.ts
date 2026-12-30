@@ -4,6 +4,10 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit'
 import { LarosPrimitiveElement, cx } from '../base.ts'
 
+type LarosItemVariant = 'card' | 'nav'
+type LarosItemDensity = 'compact' | 'comfortable'
+type LarosItemIconTone = 'default' | 'muted' | 'success' | 'warning' | 'error' | 'accent'
+type LarosMessageScrollerVariant = 'default' | 'bare'
 export type LarosMarkerVariant = 'default' | 'accent' | 'muted' | 'success' | 'warning'
 export type LarosMessageRole = 'user' | 'assistant' | 'system' | 'tool'
 export type LarosMessageStatus = 'pending' | 'streaming' | 'done' | 'error'
@@ -44,6 +48,12 @@ export class LarosItemElement extends LarosPrimitiveElement {
     icon: { type: String },
     href: { type: String },
     interactive: { type: Boolean, reflect: true },
+    variant: { type: String, reflect: true },
+    active: { type: Boolean, reflect: true },
+    density: { type: String, reflect: true },
+    iconTone: { type: String, attribute: 'icon-tone' },
+    kicker: { type: String },
+    metaContent: { attribute: false },
   }
 
   declare title: string
@@ -52,6 +62,12 @@ export class LarosItemElement extends LarosPrimitiveElement {
   declare icon: string
   declare href: string
   declare interactive: boolean
+  declare variant: LarosItemVariant
+  declare active: boolean
+  declare density: LarosItemDensity
+  declare iconTone: LarosItemIconTone
+  declare kicker: string
+  declare metaContent: unknown
 
   constructor() {
     super()
@@ -61,26 +77,78 @@ export class LarosItemElement extends LarosPrimitiveElement {
     this.icon = ''
     this.href = ''
     this.interactive = false
+    this.variant = 'card'
+    this.active = false
+    this.density = 'compact'
+    this.iconTone = 'default'
+    this.kicker = ''
+    this.metaContent = undefined
   }
 
-  override render(): TemplateResult {
-    const inner = html`
+  private renderKickerRow(trailingMeta: unknown): TemplateResult | typeof nothing {
+    if (!this.kicker) return nothing
+    return html`<span class="l-item-kicker-row">
+      <span class="l-item-kicker">${this.kicker}</span>
+      ${
+        trailingMeta !== null
+          ? html`<span class="l-item-meta tabular-nums">${trailingMeta}</span>`
+          : nothing
+      }
+    </span>`
+  }
+
+  private renderInner(trailingMeta: unknown): TemplateResult {
+    const tone = this.iconTone || 'default'
+    return html`
       ${
         this.icon
-          ? html`<span class="l-item-icon" aria-hidden="true">
+          ? html`<span class=${cx('l-item-icon', `l-item-icon--${tone}`)} aria-hidden="true">
               <laros-icon name=${this.icon} size="16"></laros-icon>
             </span>`
           : nothing
       }
       <span class="l-item-body">
+        ${this.renderKickerRow(trailingMeta)}
         <span class="l-item-title">${this.title}</span>
         ${this.description ? html`<span class="l-item-desc">${this.description}</span>` : nothing}
       </span>
-      ${this.meta ? html`<span class="l-item-meta tabular-nums">${this.meta}</span>` : nothing}
+      ${
+        !this.kicker && trailingMeta !== null
+          ? html`<span class="l-item-meta tabular-nums">${trailingMeta}</span>`
+          : nothing
+      }
     `
-    const cls = cx('l-item', (this.interactive || Boolean(this.href)) && 'l-item--interactive')
+  }
+
+  override render(): TemplateResult {
+    const trailingMeta =
+      this.metaContent !== undefined ? this.metaContent : this.meta ? this.meta : null
+    const inner = this.renderInner(trailingMeta)
+    const cls = cx(
+      'l-item',
+      this.variant === 'nav' && 'l-item--nav',
+      this.density === 'comfortable' && 'l-item--comfortable',
+      this.active && 'l-item--active',
+      (this.interactive || Boolean(this.href)) && 'l-item--interactive',
+    )
     if (this.href) {
-      return html`<a class=${cls} href=${this.href} data-slot="item">${inner}</a>`
+      return html`<a
+        class=${cls}
+        href=${this.href}
+        aria-current=${this.active ? 'true' : nothing}
+        data-slot="item"
+        >${inner}</a
+      >`
+    }
+    if (this.interactive) {
+      return html`<button
+        type="button"
+        class=${cls}
+        aria-current=${this.active ? 'true' : nothing}
+        data-slot="item"
+      >
+        ${inner}
+      </button>`
     }
     return html`<div class=${cls} data-slot="item">${inner}</div>`
   }
@@ -244,17 +312,20 @@ export class LarosMessageScrollerElement extends LarosPrimitiveElement {
     messages: { attribute: false },
     autoScroll: { type: Boolean, attribute: 'auto-scroll', reflect: true },
     emptyText: { type: String, attribute: 'empty-text' },
+    variant: { type: String, reflect: true },
   }
 
   declare messages: LarosMessageItem[]
   declare autoScroll: boolean
   declare emptyText: string
+  declare variant: LarosMessageScrollerVariant
 
   constructor() {
     super()
     this.messages = []
     this.autoScroll = true
     this.emptyText = 'No messages yet.'
+    this.variant = 'default'
   }
 
   protected override updated(changed: PropertyValues): void {
@@ -267,10 +338,17 @@ export class LarosMessageScrollerElement extends LarosPrimitiveElement {
   override render(): TemplateResult {
     const list = Array.isArray(this.messages) ? this.messages : []
     return html`
-      <div class="l-message-scroller" data-slot="message-scroller" role="log" aria-live="polite">
+      <div
+        class=${cx('l-message-scroller', this.variant === 'bare' && 'l-message-scroller--bare')}
+        data-slot="message-scroller"
+        role="log"
+        aria-live="polite"
+      >
         ${
           list.length === 0
-            ? html`<p class="l-message-empty">${this.emptyText || 'No messages yet.'}</p>`
+            ? this.emptyText === ''
+              ? nothing
+              : html`<p class="l-message-empty">${this.emptyText}</p>`
             : list.map(
                 (msg) => html`
                   <laros-message

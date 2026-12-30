@@ -237,6 +237,8 @@ export class LarosAccordionElement extends LarosPrimitiveElement {
   }
 }
 
+type LarosCollapsibleVariant = 'card' | 'section'
+
 /** `<laros-collapsible>` — Single toggleable disclosure panel backed by `@zag-js/collapsible`. */
 export class LarosCollapsibleElement extends LarosPrimitiveElement {
   static override properties = {
@@ -245,12 +247,18 @@ export class LarosCollapsibleElement extends LarosPrimitiveElement {
     triggerLabel: { type: String, attribute: 'trigger-label' },
     content: { type: String },
     disabled: { type: Boolean, reflect: true },
+    variant: { type: String, reflect: true },
+    count: { type: String },
+    body: { attribute: false },
   }
 
   declare open: boolean
   declare triggerLabel: string
   declare content: string
   declare disabled: boolean
+  declare variant: LarosCollapsibleVariant
+  declare count: string
+  declare body: unknown
 
   private readonly collapsible: ZagController<
     ZagSchemaOf<typeof zagCollapsible.machine>,
@@ -263,6 +271,9 @@ export class LarosCollapsibleElement extends LarosPrimitiveElement {
     this.triggerLabel = 'Toggle'
     this.content = ''
     this.disabled = false
+    this.variant = 'card'
+    this.count = ''
+    this.body = undefined
     this.collapsible = this.useZag<ZagSchemaOf<typeof zagCollapsible.machine>, zagCollapsible.Api>(
       zagCollapsible.machine,
       () => ({
@@ -286,18 +297,30 @@ export class LarosCollapsibleElement extends LarosPrimitiveElement {
 
   override render(): TemplateResult {
     const api = this.collapsible.api
+    const isSection = this.variant === 'section'
     return html`
-      <div class="lp-collapsible" ${spreadProps(api.getRootProps())}>
+      <div
+        class=${cx('lp-collapsible', isSection && 'lp-collapsible--section')}
+        data-variant=${isSection ? 'section' : 'card'}
+        ${spreadProps(api.getRootProps())}
+      >
         <button type="button" class="lp-collapsible-trigger" ${spreadProps(api.getTriggerProps())}>
-          <span>${this.triggerLabel}</span>
-          <laros-icon
-            name=${api.open ? 'caret-down' : 'caret-right'}
-            .size=${14}
-            ${spreadProps(api.getIndicatorProps())}
-          ></laros-icon>
+          <span class="lp-collapsible-label">${this.triggerLabel}</span>
+          <span class="lp-collapsible-trailing">
+            ${
+              this.count
+                ? html`<span class="lp-collapsible-count tabular-nums">${this.count}</span>`
+                : nothing
+            }
+            <laros-icon
+              name=${api.open ? 'caret-down' : 'caret-right'}
+              .size=${isSection ? 13 : 14}
+              ${spreadProps(api.getIndicatorProps())}
+            ></laros-icon>
+          </span>
         </button>
         <div class="lp-collapsible-content" ${spreadProps(api.getContentProps())}>
-          <div class="lp-collapsible-panel">${this.content}</div>
+          <div class="lp-collapsible-panel">${this.body ?? this.content}</div>
         </div>
       </div>
     `

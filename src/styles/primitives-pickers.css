@@ -69,7 +69,6 @@ laros-breadcrumb {
 
 .lp-btn:hover:not(:disabled) {
   background: var(--item);
-  border-color: var(--rule-strong);
 }
 
 .lp-btn:disabled {
@@ -107,7 +106,6 @@ laros-breadcrumb {
 .lp-icon-btn:hover:not(:disabled) {
   color: var(--ink);
   background: var(--item);
-  border-color: var(--rule);
 }
 
 .lp-icon-btn:disabled {
@@ -188,6 +186,17 @@ laros-breadcrumb {
 .lp-select-trigger {
   cursor: pointer;
   text-align: left;
+}
+
+.lp-select--underline .lp-select-trigger {
+  min-height: 32px;
+  padding: 6px 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
 }
 
 .lp-combobox-control,
@@ -642,7 +651,6 @@ laros-breadcrumb {
 
 .lp-page-btn:hover:not(:disabled) {
   background: var(--item);
-  border-color: var(--rule-strong);
 }
 
 .lp-page-btn--active {
@@ -742,7 +750,6 @@ laros-breadcrumb {
 .lp-nav-trigger:hover,
 .lp-nav-link:hover {
   background: var(--item);
-  border-color: var(--rule);
 }
 
 .lp-nav-content {

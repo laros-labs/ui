@@ -2,7 +2,7 @@
  * Domain-free OS window chrome custom elements and idempotent registration helper.
  */
 import { LarosDeskElement } from './desk.ts'
-import { LarosIconElement, iconEntryOf } from './icon.ts'
+import { LarosIconElement, iconEntryOf, registerIcons, setIconResolver } from './icon.ts'
 import { LarosMenuElement } from './menu.ts'
 import { LarosRecallPaletteElement } from './recall-palette.ts'
 import { LarosSegmentedElement } from './segmented.ts'
@@ -22,6 +22,8 @@ export {
   LarosTabsElement,
   LarosWindowElement,
   iconEntryOf,
+  registerIcons,
+  setIconResolver,
 }
 
 export type {

@@ -683,3 +683,79 @@ describe('primitives-display.css DESIGN.md token audit', () => {
     expect(css).toMatch(/:focus-visible[\s\S]*?var\(--accent\)/i)
   })
 })
+
+describe('new_shell_nav_frame display primitive enhancements', () => {
+  it('renders <laros-item> nav variant, active button semantics, density, iconTone, kicker, and metaContent', async () => {
+    const { defined } = await loadDisplayElements()
+
+    const navBtn = instantiate(defined, 'laros-item')
+    navBtn.title = 'Pull Requests'
+    navBtn.variant = 'nav'
+    navBtn.interactive = true
+    navBtn.active = true
+    navBtn.density = 'comfortable'
+    navBtn.icon = 'git-pull-request'
+    navBtn.iconTone = 'success'
+    navBtn.kicker = '#42 · open'
+    navBtn.metaContent = '+4 −1'
+    const navHtml = renderHtml(navBtn)
+    expect(navHtml).toContain('<button')
+    expect(navHtml).toContain('aria-current=true')
+    expect(navHtml).toContain('l-item--nav')
+    expect(navHtml).toContain('l-item--active')
+    expect(navHtml).toContain('l-item--comfortable')
+    expect(navHtml).toContain('l-item-icon--success')
+    expect(navHtml).toContain('l-item-kicker-row')
+    expect(navHtml).toContain('#42 · open')
+    expect(navHtml).toContain('+4 −1')
+
+    const staticItem = instantiate(defined, 'laros-item')
+    staticItem.title = 'Static row'
+    staticItem.interactive = false
+    const staticHtml = renderHtml(staticItem)
+    expect(staticHtml).toContain('<div')
+    expect(staticHtml).not.toContain('<button')
+  })
+
+  it('renders <laros-avatar> solid variant and nav size, plus <laros-kbd> ghost variant', async () => {
+    const { defined } = await loadDisplayElements()
+
+    const avatar = instantiate(defined, 'laros-avatar')
+    avatar.fallback = 'MB'
+    avatar.size = 'nav'
+    avatar.variant = 'solid'
+    const avatarHtml = renderHtml(avatar)
+    expect(avatarHtml).toContain('l-avatar--nav')
+    expect(avatarHtml).toContain('l-avatar--solid')
+
+    const kbd = instantiate(defined, 'laros-kbd')
+    kbd.keys = ['Cmd', 'K']
+    kbd.variant = 'ghost'
+    const kbdHtml = renderHtml(kbd)
+    expect(kbdHtml).toContain('l-kbd--ghost')
+  })
+
+  it('renders <laros-card> and <laros-scroll-area> body props, and <laros-message-scroller> bare variant', async () => {
+    const { defined } = await loadDisplayElements()
+
+    const card = instantiate(defined, 'laros-card')
+    card.heading = 'Card Title'
+    card.body = 'Card body content'
+    const cardHtml = renderHtml(card)
+    expect(cardHtml).toContain('l-card-body')
+    expect(cardHtml).toContain('Card body content')
+
+    const scroll = instantiate(defined, 'laros-scroll-area')
+    scroll.body = 'Scrollable content'
+    const scrollHtml = renderHtml(scroll)
+    expect(scrollHtml).toContain('Scrollable content')
+
+    const bare = instantiate(defined, 'laros-message-scroller')
+    bare.variant = 'bare'
+    bare.messages = []
+    bare.emptyText = ''
+    const bareHtml = renderHtml(bare)
+    expect(bareHtml).toContain('l-message-scroller--bare')
+    expect(bareHtml).not.toContain('l-message-empty')
+  })
+})

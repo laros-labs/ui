@@ -6,6 +6,8 @@ import type { LarosProduct } from '../theme/index.ts'
 export interface LarosTabItem {
   readonly id: string
   readonly label: string
+  readonly icon?: string
+  readonly separatorBefore?: boolean
   readonly panel?: string
   readonly disabled?: boolean
 }
@@ -20,6 +22,7 @@ export interface LarosMenuItem {
 export interface LarosSegmentedItem {
   readonly value: string
   readonly label: string
+  readonly icon?: string
   readonly disabled?: boolean
 }
 

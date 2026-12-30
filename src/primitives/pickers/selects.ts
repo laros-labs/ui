@@ -86,6 +86,8 @@ function renderSelectOption(item: LarosSelectItem, api: SelectOptionApi): Templa
   `
 }
 
+type LarosSelectVariant = 'default' | 'underline'
+
 /** Accessible single-value select powered by `@zag-js/select`. */
 export class LarosSelectElement extends LarosPrimitiveElement {
   static override properties = {
@@ -95,6 +97,7 @@ export class LarosSelectElement extends LarosPrimitiveElement {
     placeholder: { type: String },
     disabled: { type: Boolean },
     label: { type: String },
+    variant: { type: String, reflect: true },
   }
 
   declare items: LarosSelectItem[]
@@ -102,6 +105,7 @@ export class LarosSelectElement extends LarosPrimitiveElement {
   declare placeholder: string
   declare disabled: boolean
   declare label: string
+  declare variant: LarosSelectVariant
 
   private cachedItems: LarosSelectItem[] | undefined
   private cachedCollection = buildSelectCollection([])
@@ -115,6 +119,7 @@ export class LarosSelectElement extends LarosPrimitiveElement {
     this.placeholder = 'Select…'
     this.disabled = false
     this.label = ''
+    this.variant = 'default'
     this.zag = this.useZag(
       zagSelect.machine,
       () => ({
@@ -144,7 +149,10 @@ export class LarosSelectElement extends LarosPrimitiveElement {
   override render(): TemplateResult {
     const api = this.zag.api
     return html`
-      <div class="lp-select" ${spreadProps(api.getRootProps())}>
+      <div
+        class=${cx('lp-select', this.variant === 'underline' && 'lp-select--underline')}
+        ${spreadProps(api.getRootProps())}
+      >
         ${
           this.label
             ? html`<label class="lp-label" ${spreadProps(api.getLabelProps())}
