@@ -1,0 +1,61 @@
+/* Laros Systems — Full `@laros/ui/primitives` Stylesheet
+ * Zero gradients. Zero box shadows. Radii strictly 0px or 4px.
+ */
+@import './primitives-forms.css';
+@import './primitives-pickers.css';
+@import './primitives-overlays.css';
+@import './primitives-display.css';
+
+/* Shared compound input shell focus layer (single owner for all 7 compound controls) */
+:is(
+  .l-input-group,
+  .l-number-control,
+  .l-select-box,
+  .lp-combobox-control,
+  .lp-date-control,
+  .lp-tags-control,
+  .lp-command-search
+) {
+  transition: border-color var(--dur-fast, 150ms) var(--ease-in-out, ease);
+}
+
+:is(
+  .l-input-group,
+  .l-number-control,
+  .l-select-box,
+  .lp-combobox-control,
+  .lp-date-control,
+  .lp-tags-control,
+  .lp-command-search
+):focus-within {
+  border-color: var(--rule-strong);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+:is(
+    .l-input-group,
+    .l-number-control,
+    .l-select-box,
+    .lp-combobox-control,
+    .lp-date-control,
+    .lp-tags-control,
+    .lp-command-search
+  )
+  :is(input, select, textarea, button):is(:focus, :focus-visible) {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .l-input-group,
+    .l-number-control,
+    .l-select-box,
+    .lp-combobox-control,
+    .lp-date-control,
+    .lp-tags-control,
+    .lp-command-search
+  ) {
+    transition: none;
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "name": "@laros/ui",
+  "version": "0.1.0",
+  "description": "Framework-free DESIGN.md tokens, OS window chrome, Zag a11y bridge, and streaming SSR serializer",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "src/styles",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "exports": {
+    ".": {
+      "bun": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./src/styles/tokens.css",
+    "./ui.css": "./src/styles/ui.css",
+    "./primitives.css": "./src/styles/primitives.css",
+    "./theme": {
+      "bun": "./src/theme/index.ts",
+      "types": "./dist/theme/index.d.ts",
+      "default": "./dist/theme/index.js"
+    },
+    "./a11y": {
+      "bun": "./src/a11y/index.ts",
+      "types": "./dist/a11y/index.d.ts",
+      "default": "./dist/a11y/index.js"
+    },
+    "./chrome": {
+      "bun": "./src/chrome/index.ts",
+      "types": "./dist/chrome/index.d.ts",
+      "default": "./dist/chrome/index.js"
+    },
+    "./primitives": {
+      "bun": "./src/primitives/index.ts",
+      "types": "./dist/primitives/index.d.ts",
+      "default": "./dist/primitives/index.js"
+    },
+    "./charts": {
+      "bun": "./src/charts/index.ts",
+      "types": "./dist/charts/index.d.ts",
+      "default": "./dist/charts/index.js"
+    },
+    "./ssr": {
+      "bun": "./src/ssr/index.ts",
+      "types": "./dist/ssr/index.d.ts",
+      "default": "./dist/ssr/index.js"
+    }
+  },
+  "dependencies": {
+    "@unovis/ts": "^1.9.0",
+    "@zag-js/accordion": "^1.49.4",
+    "@zag-js/avatar": "^1.49.4",
+    "@zag-js/carousel": "^1.49.4",
+    "@zag-js/checkbox": "^1.49.4",
+    "@zag-js/clipboard": "^1.49.4",
+    "@zag-js/collapsible": "^1.49.4",
+    "@zag-js/combobox": "^1.49.4",
+    "@zag-js/core": "^1.49.4",
+    "@zag-js/date-picker": "^1.49.4",
+    "@zag-js/dialog": "^1.49.4",
+    "@zag-js/file-upload": "^1.49.4",
+    "@zag-js/hover-card": "^1.49.4",
+    "@zag-js/menu": "^1.49.4",
+    "@zag-js/navigation-menu": "^1.49.4",
+    "@zag-js/number-input": "^1.49.4",
+    "@zag-js/pagination": "^1.49.4",
+    "@zag-js/pin-input": "^1.49.4",
+    "@zag-js/popover": "^1.49.4",
+    "@zag-js/progress": "^1.49.4",
+    "@zag-js/radio-group": "^1.49.4",
+    "@zag-js/scroll-area": "^1.49.4",
+    "@zag-js/select": "^1.49.4",
+    "@zag-js/slider": "^1.49.4",
+    "@zag-js/splitter": "^1.49.4",
+    "@zag-js/switch": "^1.49.4",
+    "@zag-js/tabs": "^1.49.4",
+    "@zag-js/tags-input": "^1.49.4",
+    "@zag-js/toast": "^1.49.4",
+    "@zag-js/toggle": "^1.49.4",
+    "@zag-js/toggle-group": "^1.49.4",
+    "@zag-js/tooltip": "^1.49.4",
+    "@zag-js/tree-view": "^1.49.4",
+    "echarts": "^6.1.0",
+    "lit": "^3.3.3"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "gitleaks:rules": "bun scripts/gitleaks-rules.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7",
+    "zod": "^4.6.7"
+  }
+}

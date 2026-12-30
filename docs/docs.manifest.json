@@ -1,0 +1,389 @@
+{
+  "product": "ui",
+  "home": "overview",
+  "nav": [
+    {
+      "group": "Start Here",
+      "items": [
+        {
+          "page": "overview",
+          "label": "Overview"
+        },
+        {
+          "page": "getting-started",
+          "label": "Getting Started"
+        },
+        {
+          "page": "theming",
+          "label": "Theming & Tokens"
+        },
+        {
+          "page": "motion-and-accessibility",
+          "label": "Motion & A11y"
+        },
+        {
+          "page": "chrome",
+          "label": "Window Chrome"
+        }
+      ]
+    },
+    {
+      "group": "Blocks",
+      "collapsed": false,
+      "items": [
+        {
+          "page": "blocks/index",
+          "label": "Overview"
+        },
+        {
+          "page": "blocks/dashboard-01",
+          "label": "Dashboard 01"
+        },
+        {
+          "page": "blocks/analytics-01",
+          "label": "Analytics 01"
+        },
+        {
+          "page": "blocks/login-01",
+          "label": "Authentication"
+        },
+        {
+          "page": "blocks/signup-01",
+          "label": "Signup & Onboarding"
+        },
+        {
+          "page": "blocks/settings-01",
+          "label": "Settings 01"
+        },
+        {
+          "page": "blocks/sidebar-01",
+          "label": "Sidebar 01"
+        },
+        {
+          "page": "blocks/chat-01",
+          "label": "AI Chat 01"
+        },
+        {
+          "page": "blocks/calendar-01",
+          "label": "Calendar & Schedule"
+        }
+      ]
+    },
+    {
+      "group": "Forms",
+      "collapsed": false,
+      "items": [
+        {
+          "page": "forms/button",
+          "label": "Button"
+        },
+        {
+          "page": "forms/button-group",
+          "label": "Button Group"
+        },
+        {
+          "page": "forms/toggle",
+          "label": "Toggle"
+        },
+        {
+          "page": "forms/toggle-group",
+          "label": "Toggle Group"
+        },
+        {
+          "page": "forms/field",
+          "label": "Field"
+        },
+        {
+          "page": "forms/label",
+          "label": "Label"
+        },
+        {
+          "page": "forms/input",
+          "label": "Input"
+        },
+        {
+          "page": "forms/input-group",
+          "label": "Input Group"
+        },
+        {
+          "page": "forms/textarea",
+          "label": "Textarea"
+        },
+        {
+          "page": "forms/native-select",
+          "label": "Native Select"
+        },
+        {
+          "page": "forms/checkbox",
+          "label": "Checkbox"
+        },
+        {
+          "page": "forms/switch",
+          "label": "Switch"
+        },
+        {
+          "page": "forms/radio-group",
+          "label": "Radio Group"
+        },
+        {
+          "page": "forms/number-input",
+          "label": "Number Input"
+        },
+        {
+          "page": "forms/slider",
+          "label": "Slider"
+        },
+        {
+          "page": "forms/input-otp",
+          "label": "Input OTP"
+        }
+      ]
+    },
+    {
+      "group": "Pickers & Nav",
+      "collapsed": true,
+      "items": [
+        {
+          "page": "pickers/select",
+          "label": "Select"
+        },
+        {
+          "page": "pickers/combobox",
+          "label": "Combobox"
+        },
+        {
+          "page": "pickers/date-picker",
+          "label": "Date Picker"
+        },
+        {
+          "page": "pickers/calendar",
+          "label": "Calendar"
+        },
+        {
+          "page": "pickers/tags-input",
+          "label": "Tags Input"
+        },
+        {
+          "page": "pickers/command",
+          "label": "Command"
+        },
+        {
+          "page": "pickers/attachment",
+          "label": "Attachment"
+        },
+        {
+          "page": "pickers/data-table",
+          "label": "Data Table"
+        },
+        {
+          "page": "pickers/pagination",
+          "label": "Pagination"
+        },
+        {
+          "page": "pickers/breadcrumb",
+          "label": "Breadcrumb"
+        },
+        {
+          "page": "pickers/navigation-menu",
+          "label": "Navigation Menu"
+        },
+        {
+          "page": "pickers/tree-view",
+          "label": "Tree View"
+        },
+        {
+          "page": "pickers/questionnaire",
+          "label": "Questionnaire"
+        }
+      ]
+    },
+    {
+      "group": "Overlays & Feedback",
+      "collapsed": true,
+      "items": [
+        {
+          "page": "overlays/dialog",
+          "label": "Dialog"
+        },
+        {
+          "page": "overlays/alert-dialog",
+          "label": "Alert Dialog"
+        },
+        {
+          "page": "overlays/sheet",
+          "label": "Sheet"
+        },
+        {
+          "page": "overlays/drawer",
+          "label": "Drawer"
+        },
+        {
+          "page": "overlays/popover",
+          "label": "Popover"
+        },
+        {
+          "page": "overlays/hover-card",
+          "label": "Hover Card"
+        },
+        {
+          "page": "overlays/tooltip",
+          "label": "Tooltip"
+        },
+        {
+          "page": "overlays/dropdown-menu",
+          "label": "Dropdown Menu"
+        },
+        {
+          "page": "overlays/context-menu",
+          "label": "Context Menu"
+        },
+        {
+          "page": "overlays/menubar",
+          "label": "Menubar"
+        },
+        {
+          "page": "overlays/toaster",
+          "label": "Toaster"
+        },
+        {
+          "page": "overlays/accordion",
+          "label": "Accordion"
+        },
+        {
+          "page": "overlays/collapsible",
+          "label": "Collapsible"
+        },
+        {
+          "page": "overlays/clipboard",
+          "label": "Clipboard"
+        }
+      ]
+    },
+    {
+      "group": "Display & Layout",
+      "collapsed": true,
+      "items": [
+        {
+          "page": "display/card",
+          "label": "Card"
+        },
+        {
+          "page": "display/alert",
+          "label": "Alert"
+        },
+        {
+          "page": "display/badge",
+          "label": "Badge"
+        },
+        {
+          "page": "display/texture",
+          "label": "Texture"
+        },
+        {
+          "page": "display/avatar",
+          "label": "Avatar"
+        },
+        {
+          "page": "display/avatar-group",
+          "label": "Avatar Group"
+        },
+        {
+          "page": "display/kbd",
+          "label": "Kbd"
+        },
+        {
+          "page": "display/spinner",
+          "label": "Spinner"
+        },
+        {
+          "page": "display/separator",
+          "label": "Separator"
+        },
+        {
+          "page": "display/aspect-ratio",
+          "label": "Aspect Ratio"
+        },
+        {
+          "page": "display/typography",
+          "label": "Typography"
+        },
+        {
+          "page": "display/progress",
+          "label": "Progress"
+        },
+        {
+          "page": "display/skeleton",
+          "label": "Skeleton"
+        },
+        {
+          "page": "display/code-block",
+          "label": "Code Block"
+        },
+        {
+          "page": "display/chart",
+          "label": "Chart"
+        },
+        {
+          "page": "display/echart",
+          "label": "EChart (ECharts)"
+        },
+        {
+          "page": "display/stat",
+          "label": "Stat"
+        },
+        {
+          "page": "display/stat-grid",
+          "label": "Stat Grid"
+        },
+        {
+          "page": "display/heatmap",
+          "label": "Heatmap"
+        },
+        {
+          "page": "display/scroll-area",
+          "label": "Scroll Area"
+        },
+        {
+          "page": "display/item",
+          "label": "Item"
+        },
+        {
+          "page": "display/resizable",
+          "label": "Resizable"
+        },
+        {
+          "page": "display/carousel",
+          "label": "Carousel"
+        },
+        {
+          "page": "display/sidebar",
+          "label": "Sidebar"
+        },
+        {
+          "page": "display/direction",
+          "label": "Direction"
+        },
+        {
+          "page": "display/marker",
+          "label": "Marker"
+        },
+        {
+          "page": "display/bubble",
+          "label": "Bubble"
+        },
+        {
+          "page": "display/message",
+          "label": "Message"
+        },
+        {
+          "page": "display/message-scroller",
+          "label": "Message Scroller"
+        },
+        {
+          "page": "display/trace",
+          "label": "Trace"
+        }
+      ]
+    }
+  ]
+}

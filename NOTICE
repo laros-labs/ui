@@ -1,0 +1,8 @@
+@laros/ui
+
+Copyright (c) Laros Systems
+Licensed under the MIT License (see LICENSE).
+
+Component anatomy and API conventions are modelled on shadcn/ui (MIT License),
+with accessible state machines powered by Zag.js (MIT License) and rendering
+built on Lit (BSD-3-Clause License).
