@@ -5,7 +5,6 @@
 @import './primitives-pickers.css';
 @import './primitives-overlays.css';
 @import './primitives-display.css';
-@import './primitives-shell.css';
 
 /* Shared compound input shell focus layer (single owner for all 7 compound controls) */
 :is(

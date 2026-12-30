@@ -52,7 +52,7 @@ registerLarosDisplay()
 | `@laros/ui/tokens.css` | Light & dark surface/ink twins, semantic status tokens (`success`, `warning`, `error`, `info`), typography, radii, and motion curves. |
 | `@laros/ui/ui.css` | OS window chrome, desk, tabs, segmented control, menu, table, stamps, and icons. |
 | `@laros/ui/primitives.css` | Shared compound-control `:focus-within` layer + all 4 primitive shard stylesheets (`forms`, `pickers`, `overlays`, `display`). |
-| `@laros/ui/primitives` | 71 Light-DOM W3C Custom Elements backed by `@zag-js/*` headless ARIA state machines. |
+| `@laros/ui/primitives` | 68 Light-DOM W3C Custom Elements backed by `@zag-js/*` headless ARIA state machines. |
 | `@laros/ui/chrome` | 9 domain-free window chrome custom elements. |
 | `@laros/ui/theme` | Stamp SVGs and product token helpers. |
 | `@laros/ui/a11y` | Shared Zag controller and prop-spreading utilities. |

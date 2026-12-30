@@ -24,7 +24,7 @@ Framework-free Lit 3 and Zag.js web components with flat Swiss geometry, adaptiv
 - [Getting Started](./getting-started.md) — install, load styles, and render your first element.
 - [Theming & Tokens](./theming.md) — CSS custom properties, light/dark parity, and semantic status tokens.
 - [Motion & Accessibility](./motion-and-accessibility.md) — easing curves, durations, and reduced motion.
-- [Button](./forms/button.md) — jump straight into the 71 UI primitives.
+- [Button](./forms/button.md) — jump straight into the 68 UI primitives.
 - [OS Window Chrome](./chrome.md) — desk, window frame, tabs, segmented control, stamps, icons, and tables.
 
 ## Thanks

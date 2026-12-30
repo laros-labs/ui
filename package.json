@@ -3,14 +3,6 @@
   "version": "0.1.0",
   "description": "Framework-free DESIGN.md tokens, OS window chrome, Zag a11y bridge, and streaming SSR serializer",
   "license": "MIT",
-  "homepage": "https://docs.laros.systems/ui/",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/laros-labs/ui.git"
-  },
-  "bugs": {
-    "url": "https://github.com/laros-labs/ui/issues"
-  },
   "type": "module",
   "sideEffects": false,
   "files": [
